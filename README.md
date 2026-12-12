@@ -21,6 +21,10 @@
 
 Designed with a **frosted glassmorphism Bento UI**, ConversiQ combines high-contrast obsidian telemetry cards, translucent glass panels, interactive Recharts visualizations, and strict workspace isolation.
 
+<p align="center">
+  <img src="docs/dashboard-preview.jpg" alt="ConversiQ Admin Dashboard Preview" width="100%" />
+</p>
+
 ---
 
 ## Core Modules
