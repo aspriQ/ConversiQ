@@ -47,7 +47,7 @@ export function WidgetView({
   >([{ id: "w0", role: "assistant", text: cfg.welcomeMessage }]);
 
   const origin =
-    typeof window !== "undefined" ? window.location.origin : "https://app.conversiq.io";
+    typeof window !== "undefined" ? window.location.origin : "https://nexora-ui.netlify.app/";
 
   const installSnippet = `<!-- ConversiQ Live Chat Widget (${snapshot.activeWorkspace.name}) -->
 <script>
