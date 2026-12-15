@@ -14,10 +14,12 @@ import {
   LogOut,
   Menu,
   MessageCircle,
+  Moon,
   Plug,
   Plus,
   Search,
   Settings,
+  Sun,
   Users,
   X,
   Loader2,
@@ -47,6 +49,8 @@ type NavKey =
   | "widget"
   | "settings";
 
+type Theme = "light" | "dark";
+
 export function ConversiQApp({
   initialSnapshot,
 }: {
@@ -59,6 +63,7 @@ export function ConversiQApp({
     initialSnapshot.conversations[0]?.id || null
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>("light");
 
   const [notifOpen, setNotifOpen] = useState(false);
   const notificationButtonRef = useRef<HTMLButtonElement>(null);
@@ -83,6 +88,21 @@ export function ConversiQApp({
     () => snapshot.notifications.filter((n) => !n.isRead).length,
     [snapshot.notifications]
   );
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("conversiq-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setTheme(savedTheme);
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  }, []);
+
+  function toggleTheme() {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("conversiq-theme", nextTheme);
+  }
 
   useEffect(() => {
     if (!notifOpen) return;
@@ -373,7 +393,7 @@ export function ConversiQApp({
   );
 
   return (
-    <div className="min-h-screen p-2 sm:p-4 lg:p-6">
+    <div data-theme={theme} className="min-h-screen p-2 sm:p-4 lg:p-6">
       {/* Balanced Frosted Glass Outer Shell */}
       <div className="mx-auto max-w-[1520px] rounded-[34px] border border-white/55 bg-white/12 backdrop-blur-sm p-3 sm:p-5 shadow-[0_32px_90px_rgba(2,6,23,0.40),inset_0_1px_0_rgba(255,255,255,0.65)] flex gap-5 min-h-[calc(100vh-3rem)]">
         {/* Floating Frosted Glass Sidebar */}
@@ -418,6 +438,21 @@ export function ConversiQApp({
               </div>
 
               <div className="flex items-center gap-2.5 relative">
+                <button
+                  onClick={toggleTheme}
+                  aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+                  aria-pressed={theme === "dark"}
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-white/80 bg-white/70 px-3.5 text-xs font-medium text-slate-700 shadow-xs transition-colors hover:bg-white cursor-pointer"
+                >
+                  {theme === "light" ? (
+                    <Moon className="h-3.5 w-3.5 text-indigo-600" />
+                  ) : (
+                    <Sun className="h-3.5 w-3.5 text-amber-400" />
+                  )}
+                  <span className="hidden sm:inline">
+                    {theme === "light" ? "Dark mode" : "Light mode"}
+                  </span>
+                </button>
                 <button
                   onClick={() => setNewChatOpen(true)}
                   className="rounded-full bg-[#1B1D22] px-4 py-2.5 text-xs font-medium text-white hover:bg-indigo-600 transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
