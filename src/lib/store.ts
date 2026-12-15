@@ -13,6 +13,81 @@ const STORE_PATH = path.join(DATA_DIR, "conversiq-store.json");
 
 let memoryCache: ConversiQDatabase | null = null;
 
+function migrateLegacyDemoData(db: ConversiQDatabase): boolean {
+  let changed = false;
+  const replacements: Array<[string, string]> = [
+    ["Acme Technologies'", "aspriQ tech's"],
+    ["Acme Technologies’", "aspriQ tech’s"],
+    ["Acme Technologies", "aspriQ tech"],
+    ["Acme Support AI", "aspriQ tech Support AI"],
+    ["Dilan Carter", "Priyanshu"],
+    ["acme-technologies", "aspriq-tech"],
+    ["support@acmetech.io", "support@aspriq.io"],
+    ["trust.acmetech.io", "trust.aspriq.io"],
+    ["api.acmetech.io", "api.aspriq.io"],
+    ["https://acmetech.io", "https://aspriq.io"],
+    ["http://acmetech.io", "http://aspriq.io"],
+  ];
+
+  const replaceLegacyText = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      value.forEach(replaceLegacyText);
+      return;
+    }
+    if (!value || typeof value !== "object") return;
+
+    for (const [key, child] of Object.entries(value)) {
+      if (typeof child === "string") {
+        let updated = child;
+        for (const [oldText, newText] of replacements) {
+          updated = updated.replaceAll(oldText, newText);
+        }
+        if (updated !== child) {
+          (value as Record<string, unknown>)[key] = updated;
+          changed = true;
+        }
+      } else {
+        replaceLegacyText(child);
+      }
+    }
+  };
+
+  replaceLegacyText(db);
+
+  const demoUser = db.users.find((user) => user.id === "usr_dilan");
+  if (demoUser && demoUser.fullName !== "Priyanshu") {
+    demoUser.fullName = "Priyanshu";
+    changed = true;
+  }
+
+  for (const member of db.workspaceMembers) {
+    if (member.userId === "usr_dilan" && member.fullName !== "Priyanshu") {
+      member.fullName = "Priyanshu";
+      changed = true;
+    }
+  }
+
+  const demoWorkspace = db.workspaces.find(
+    (workspace) => workspace.id === "ws_acme_tech"
+  );
+  if (demoWorkspace) {
+    const updates = {
+      name: "aspriQ tech",
+      slug: "aspriq-tech",
+      businessEmail: "support@aspriq.io",
+      websiteUrl: "https://aspriq.io",
+    };
+    for (const [key, value] of Object.entries(updates)) {
+      if (demoWorkspace[key as keyof typeof demoWorkspace] !== value) {
+        Object.assign(demoWorkspace, { [key]: value });
+        changed = true;
+      }
+    }
+  }
+
+  return changed;
+}
+
 function ensureStoreFile(): ConversiQDatabase {
   if (memoryCache) return memoryCache;
 
@@ -20,6 +95,9 @@ function ensureStoreFile(): ConversiQDatabase {
     if (fs.existsSync(STORE_PATH)) {
       const raw = fs.readFileSync(STORE_PATH, "utf8");
       memoryCache = JSON.parse(raw) as ConversiQDatabase;
+      if (migrateLegacyDemoData(memoryCache)) {
+        persistDb(memoryCache);
+      }
       return memoryCache;
     }
   } catch {
