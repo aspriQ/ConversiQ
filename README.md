@@ -3,7 +3,7 @@
 # ConversiQ
 
 **Intelligent Conversations. Smarter Support.**  
-*An AI-Powered Customer Support & Unified Live Chat Platform by **ASPRIQ***
+*An AI-Powered Customer Support & Unified Live Chat Platform by **aspriQ tech***
 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react)](https://react.dev/)
@@ -102,11 +102,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Demo Workspace Credentials
 
-Click **Enter Acme Technologies Demo Workspace** on `/login`, or sign in manually:
+Click **Enter aspriQ tech Demo Workspace** on `/login`, or sign in manually:
 
 - **Email:** `dilan@acmetech.io`
 - **Password:** `DemoPass123!`
-- **Pre-seeded Workspaces:** `Acme Technologies` (20 contacts, 18 conversations, 8 KB sources, 6 integrations) & `ASPRIQ Cloud` (multi-tenant isolation check)
+- **Pre-seeded Workspaces:** `aspriQ tech` (20 contacts, 18 conversations, 8 KB sources, 6 integrations) & `ASPRIQ Cloud` (multi-tenant isolation check)
 
 ---
 
@@ -150,7 +150,7 @@ npm run lint       # Run Next.js ESLint checks
 │   │   ├── api-client.ts       # Safe fetch wrapper with error handling
 │   │   ├── api-guard.ts        # Session & workspace membership guard
 │   │   ├── auth.ts             # Scrypt hashing & HMAC session cookies
-│   │   ├── seed-data.ts        # Acme Technologies & ASPRIQ Cloud demo seed
+│   │   ├── seed-data.ts        # aspriQ tech & ASPRIQ Cloud demo seed
 │   │   └── store.ts            # Persistent local store & snapshot builder
 │   └── types/
 │       └── conversiq.ts        # Shared TypeScript domain interfaces
@@ -161,6 +161,6 @@ npm run lint       # Run Next.js ESLint checks
 
 <div align="center">
 
-© 2026 **ConversiQ**. Developed by **ASPRIQ**.
+© 2026 **ConversiQ**. Developed by **aspriQ tech**.
 
 </div>

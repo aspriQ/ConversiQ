@@ -370,7 +370,7 @@ export function ConversiQApp({
         <div className="flex-1 min-w-0 flex flex-col justify-between">
           <div>
             {/* Clean Glass Top Bar */}
-            <header className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-white/70 bg-white/54 backdrop-blur-lg px-5 py-3 shadow-[0_10px_30px_rgba(2,6,23,0.10),inset_0_1px_0_rgba(255,255,255,0.8)]">
+            <header className="relative z-50 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-white/70 bg-white/54 backdrop-blur-lg px-5 py-3 shadow-[0_10px_30px_rgba(2,6,23,0.10),inset_0_1px_0_rgba(255,255,255,0.8)]">
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setMobileMenuOpen(true)}

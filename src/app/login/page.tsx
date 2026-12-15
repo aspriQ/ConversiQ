@@ -156,7 +156,7 @@ export default function LoginPage() {
           className="w-full rounded-full border border-indigo-200 bg-indigo-50/70 px-5 py-2.5 text-sm font-medium text-indigo-700 hover:bg-indigo-100/70 flex items-center justify-center gap-2 transition-all cursor-pointer"
         >
           <Sparkles className="h-4 w-4" />
-          Enter Acme Technologies Demo Workspace
+          Enter aspriQ tech Demo Workspace
         </button>
       </form>
 
