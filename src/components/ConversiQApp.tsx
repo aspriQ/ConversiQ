@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import {
   BarChart3,
@@ -60,6 +61,11 @@ export function ConversiQApp({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [notifOpen, setNotifOpen] = useState(false);
+  const notificationButtonRef = useRef<HTMLButtonElement>(null);
+  const [notificationPosition, setNotificationPosition] = useState({
+    top: 0,
+    right: 16,
+  });
   const [searchOpen, setSearchOpen] = useState(false);
   const [globalQuery, setGlobalQuery] = useState("");
   const [newChatOpen, setNewChatOpen] = useState(false);
@@ -77,6 +83,28 @@ export function ConversiQApp({
     () => snapshot.notifications.filter((n) => !n.isRead).length,
     [snapshot.notifications]
   );
+
+  useEffect(() => {
+    if (!notifOpen) return;
+
+    const updateNotificationPosition = () => {
+      const button = notificationButtonRef.current;
+      if (!button) return;
+      const rect = button.getBoundingClientRect();
+      setNotificationPosition({
+        top: rect.bottom + 8,
+        right: Math.max(16, window.innerWidth - rect.right),
+      });
+    };
+
+    updateNotificationPosition();
+    window.addEventListener("resize", updateNotificationPosition);
+    window.addEventListener("scroll", updateNotificationPosition, true);
+    return () => {
+      window.removeEventListener("resize", updateNotificationPosition);
+      window.removeEventListener("scroll", updateNotificationPosition, true);
+    };
+  }, [notifOpen]);
 
   const openInboxCount = useMemo(
     () =>
@@ -411,7 +439,16 @@ export function ConversiQApp({
 
                 <div className="relative">
                   <button
+                    ref={notificationButtonRef}
                     onClick={() => {
+                      const rect =
+                        notificationButtonRef.current?.getBoundingClientRect();
+                      if (rect) {
+                        setNotificationPosition({
+                          top: rect.bottom + 8,
+                          right: Math.max(16, window.innerWidth - rect.right),
+                        });
+                      }
                       setNotifOpen((v) => !v);
                       setSearchOpen(false);
                     }}
@@ -424,8 +461,16 @@ export function ConversiQApp({
                     )}
                   </button>
 
-                  {notifOpen && (
-                    <div className="absolute right-0 mt-2 w-80 rounded-[24px] border border-white/90 bg-white/90 backdrop-blur-xl p-4 shadow-2xl z-40">
+                  {notifOpen &&
+                    typeof document !== "undefined" &&
+                    createPortal(
+                      <div
+                        style={{
+                          top: notificationPosition.top,
+                          right: notificationPosition.right,
+                        }}
+                        className="fixed z-[9999] w-80 max-w-[calc(100vw-2rem)] rounded-[24px] border border-white/90 bg-white/95 backdrop-blur-xl p-4 shadow-2xl"
+                      >
                       <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
                         <span className="text-xs font-semibold text-[#181A1F]">
                           Alerts ({unreadNotifications} unread)
@@ -466,8 +511,9 @@ export function ConversiQApp({
                           </button>
                         ))}
                       </div>
-                    </div>
-                  )}
+                      </div>,
+                      document.body
+                    )}
                 </div>
 
                 <button
