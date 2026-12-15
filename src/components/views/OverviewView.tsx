@@ -273,7 +273,7 @@ export function OverviewView({
               </h3>
               <div className="mt-1.5 flex items-center gap-3 text-[11px] text-slate-500 whitespace-nowrap">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#1B1D22]" />
+                  <span className="chat-volume-ai-legend h-2 w-2 rounded-full bg-[#1B1D22]" />
                   AI
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -309,8 +309,8 @@ export function OverviewView({
               >
                 <defs>
                   <linearGradient id="aiGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#1B1D22" stopOpacity={0.14} />
-                    <stop offset="95%" stopColor="#1B1D22" stopOpacity={0} />
+                    <stop offset="5%" stopColor="var(--chart-ai-line, #1B1D22)" stopOpacity={0.18} />
+                    <stop offset="95%" stopColor="var(--chart-ai-line, #1B1D22)" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="humanGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#6366F1" stopOpacity={0.14} />
@@ -326,7 +326,7 @@ export function OverviewView({
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#6B7280", fontSize: 11 }}
+                  tick={{ fill: "var(--chart-axis, #6B7280)", fontSize: 11 }}
                 />
                 <Tooltip
                   contentStyle={{
@@ -344,7 +344,7 @@ export function OverviewView({
                   type="monotone"
                   dataKey="ai"
                   name="AI"
-                  stroke="#1B1D22"
+                  stroke="var(--chart-ai-line, #1B1D22)"
                   strokeWidth={2.2}
                   fill="url(#aiGrad)"
                 />
